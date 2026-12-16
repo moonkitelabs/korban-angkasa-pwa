@@ -171,7 +171,7 @@ export default function Verify() {
         {step === 'otp' && sentTo && (
           <form onSubmit={submitOtp} className="space-y-5">
             <h2 className="text-lg font-extrabold">Masukkan kod OTP</h2>
-            <p className="flex gap-2 text-sm text-text-2"><Mail className="mt-0.5 size-4 shrink-0 text-navy" aria-hidden />Kod 6 digit telah dihantar ke <strong className="text-ink">{sentTo.emailMasked}</strong> dan <strong className="text-ink">{sentTo.phoneMasked}</strong>.</p>
+            <p className="flex gap-2 text-sm text-text-2"><Mail className="mt-0.5 size-4 shrink-0 text-navy" aria-hidden /><span>Kod 6 digit telah dihantar ke <strong className="text-ink">{sentTo.emailMasked}</strong> dan <strong className="text-ink">{sentTo.phoneMasked}</strong>.</span></p>
             {err && <ErrorPanel err={err} />}
             <OtpInput value={code} onChange={(v) => { setCode(v); setErr(null) }} error={!!err} />
             <p className="text-xs text-text-3">Demo: kod OTP ialah <strong className="font-mono">123456</strong>.</p>
