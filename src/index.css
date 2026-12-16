@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #232176;
+  --color-navy-dark: #16154F;
+  --color-navy-muted: #7372A8;
+  --color-amber: #F2A900;
+  --color-amber-dark: #D99700;
+  --color-ink: #1A1840;
+  --color-bg: #F7F7FB;
+  --color-line: #E3E2EE;
+  --color-lav: #EEEEF7;
+  --color-lav-2: #D1D0E2;
+  --color-text-2: #4B4A6B;
+  --color-text-3: #5D5C78;
+  --color-ok-bg: #E3F2EA;
+  --color-ok: #1E6B45;
+  --color-warn-bg: #FFF1D6;
+  --color-warn: #7A5410;
+  --color-bad-bg: #FDECEA;
+  --color-bad-line: #F2B8B5;
+  --color-bad: #8A1C14;
+  --radius-btn: 12px;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-extrabold tracking-tight; letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid #F2A900; outline-offset: 2px; border-radius: 6px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input, select, textarea { font: inherit; }
+}
+
+@layer components {
+  .field { @apply block w-full min-h-11 rounded-btn border border-line bg-white px-3.5 py-2.5 text-ink placeholder:text-text-3/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20; }
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .field-hint { @apply mt-1.5 text-xs text-text-3; }
+  .field-error { @apply mt-1.5 text-xs font-medium text-bad; }
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-wider text-text-3; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  @page { margin: 12mm; }
+}

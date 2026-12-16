@@ -1,0 +1,132 @@
+import { useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
+import { BadgeCheck, CalendarDays, Camera, Check, ChevronRight, Clock, Image as ImageIcon, MapPin, Package, ScrollText, Truck, Video } from 'lucide-react'
+import { api, type PackageType } from '@/api'
+import { useApi } from '@/app/query'
+import { useMember, useReferral } from '@/app/hooks'
+import { Seo } from '@/components/Seo'
+import { AntiScamNotice, OrganiserBlock } from '@/components/domain'
+import { Button, ErrorState, Placeholder, ProgressBar, RadioCard, Skeleton } from '@/components/ui'
+import { fmtDate, fmtRange, money, packageLabel } from '@/lib/format'
+import NotFound from './NotFound'
+
+const INCLUDED: Record<PackageType, string[]> = {
+  bahagian_lembu: ['1 nama peserta bagi setiap bahagian', 'Video sembelihan lembu anda', 'Laporan agihan & sijil digital'],
+  seekor_lembu: ['7 nama peserta, seekor lembu penuh', 'Tag haiwan khas untuk anda', 'Video, laporan agihan & 7 sijil'],
+  kambing: ['1 nama peserta bagi setiap ekor', 'Video sembelihan kambing anda', 'Laporan agihan & sijil digital'],
+}
+
+export default function ProgrammePage() {
+  const { slug = '' } = useParams()
+  const q = useApi(['programme', slug], () => api.programmes.getProgramme(slug))
+  const { verified } = useMember()
+  const { referral } = useReferral()
+  const nav = useNavigate()
+  const [pkg, setPkg] = useState<PackageType>('bahagian_lembu')
+
+  if (q.isLoading) return <div className="container-page py-10"><Skeleton className="h-8 w-72" /><Skeleton className="mt-6 h-96" /></div>
+  if (q.error && (q.error as { code?: string }).code === 'NOT_FOUND') return <NotFound />
+  if (q.error || !q.data) return <ErrorState error={q.error} onRetry={() => q.refetch()} />
+  const p = q.data
+  const closed = p.isClosed
+  const full = p.isFull
+  const selected = p.packages.find((x) => x.type === pkg)!
+  const bookHref = `/tempah/${p.slug}?pakej=${pkg}`
+
+  return (
+    <div className="container-page py-8">
+      <Seo title={p.seoTitle} description={p.seoDescription} path={`/p/${p.slug}`} />
+      <nav aria-label="Serbuk roti" className="mb-4 flex items-center gap-1 text-sm text-text-3">
+        <Link to="/" className="hover:text-navy hover:underline">Utama</Link><ChevronRight className="size-4" aria-hidden />
+        <Link to="/program" className="hover:text-navy hover:underline">Program</Link><ChevronRight className="size-4" aria-hidden />
+        <span className="text-ink" aria-current="page">{p.title}</span>
+      </nav>
+      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
+        <div className="min-w-0">
+          <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-text-2"><MapPin className="size-4 text-navy" aria-hidden />{p.country} · Aidiladha {p.season}</p>
+          <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{p.title}</h1>
+          <p className="mt-1 text-text-2">{p.region}</p>
+          <Placeholder label={p.coverLabel} icon={<ImageIcon className="size-8" />} className="mt-6 aspect-[16/8]" />
+          <p className="mt-6 leading-relaxed text-text-2">{p.description}</p>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {[[CalendarDays, 'Tarikh sembelihan', fmtRange(p.slaughterStart, p.slaughterEnd)], [Clock, 'Tempahan ditutup', fmtDate(p.closesAt)], [Package, 'Kuota', `${p.cattleQuota} lembu · ${p.goatQuota} kambing`]].map(([I, l, v]) => {
+              const Icon = I as typeof Clock
+              return (
+                <div key={l as string} className="rounded-card border border-line bg-white p-4">
+                  <Icon className="size-5 text-navy" aria-hidden />
+                  <p className="mt-2 text-xs font-bold uppercase tracking-wide text-text-3">{l as string}</p>
+                  <p className="font-extrabold text-ink">{v as string}</p>
+                </div>
+              )
+            })}
+          </div>
+
+          <h2 className="mt-10 text-xl font-extrabold">Perjalanan qurban anda</h2>
+          <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+            {[[BadgeCheck, 'Bayaran diterima', 'Resit dan pautan status peribadi dihantar ke e-mel anda.'], [ScrollText, 'Diagih ke haiwan', 'Bahagian anda diagihkan ke lembu bertag, contohnya K-012, sehingga 7 bahagian penuh.'], [Video, 'Disembelih', 'Pelaksana merakam video dengan nama peserta dibacakan semasa lafaz.'], [Truck, 'Diagihkan', 'Laporan agihan bersama foto dan sijil digital untuk setiap nama.']].map(([I, t, d], i) => {
+              const Icon = I as typeof Video
+              return (
+                <li key={t as string} className="flex gap-3 rounded-card border border-line bg-white p-4">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-lav text-navy" aria-hidden><Icon className="size-5" /></span>
+                  <div><p className="font-bold"><span className="text-text-3">{i + 1}. </span>{t as string}</p><p className="mt-0.5 text-sm text-text-2">{d as string}</p></div>
+                </li>
+              )
+            })}
+          </ol>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <Placeholder label={`Video sembelihan musim lepas, ${p.country}`} icon={<Video className="size-6" />} className="aspect-video" />
+            <Placeholder label={`Foto agihan di ${p.region.split('&')[0].trim()}`} icon={<Camera className="size-6" />} className="aspect-video" />
+          </div>
+
+          <OrganiserBlock className="mt-8" />
+          <AntiScamNotice className="mt-4" />
+        </div>
+
+        {/* Sticky booking card */}
+        <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Tempahan">
+          <div className="rounded-card border border-line bg-white p-5 shadow-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-lav px-2.5 py-1 text-xs font-bold text-navy"><BadgeCheck className="size-3.5" aria-hidden /> Khas untuk ahli ANGKASA</span>
+            {closed || full ? (
+              <div className="mt-4 rounded-xl bg-bad-bg p-4 text-bad">
+                <p className="font-extrabold">{full ? 'Kuota penuh' : 'Tempahan ditutup'}</p>
+                <p className="mt-1 text-sm">{full ? 'Semua kuota untuk program ini telah ditempah.' : 'Program ini tidak lagi menerima tempahan.'} Lihat program lain yang masih dibuka.</p>
+                <Button variant="outline" className="mt-3" onClick={() => nav('/program')}>Lihat program lain</Button>
+              </div>
+            ) : (
+              <>
+                <fieldset className="mt-4 space-y-2.5">
+                  <legend className="mb-2 text-sm font-bold">Pilih pakej</legend>
+                  {p.packages.map((pk) => {
+                    const left = pk.quota - pk.sold - pk.held
+                    return (
+                      <RadioCard key={pk.type} name="pakej" checked={pkg === pk.type} onSelect={() => setPkg(pk.type)} disabled={left <= 0}
+                        title={packageLabel[pk.type]} description={left <= 0 ? 'Kuota penuh' : `${left} lagi tersedia`}
+                        right={<span className="font-extrabold text-navy">{money(pk.priceSen)}</span>} />
+                    )
+                  })}
+                </fieldset>
+                <div className="mt-4">
+                  <div className="mb-1.5 flex justify-between text-xs font-semibold text-text-2"><span>{selected.sold} ditempah</span><span>Kuota {selected.quota}</span></div>
+                  <ProgressBar value={selected.sold + selected.held} max={selected.quota} label="Kuota pakej" />
+                </div>
+                <ul className="mt-4 space-y-1.5 text-sm text-text-2">
+                  {INCLUDED[pkg].map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden />{i}</li>)}
+                </ul>
+                {verified ? (
+                  <Button variant="accent" size="lg" className="mt-5 w-full" onClick={() => nav(bookHref)}>Tempah sekarang</Button>
+                ) : (
+                  <Button variant="accent" size="lg" className="mt-5 w-full" onClick={() => nav(`/sahkan-ahli?next=${encodeURIComponent(bookHref)}`)}>Sahkan keahlian untuk menempah</Button>
+                )}
+                <p className="mt-2 text-center text-xs text-text-3">Bayaran penuh melalui FPX atau DuitNow QR. Tiada ansuran.</p>
+                {referral && <p className="mt-3 rounded-lg bg-warn-bg px-3 py-2 text-xs text-warn">Kod rujukan <strong>{referral.code}</strong> akan direkodkan pada tempahan anda.</p>}
+              </>
+            )}
+          </div>
+          <AntiScamNotice compact className="mt-3 lg:hidden" />
+        </aside>
+      </div>
+    </div>
+  )
+}
