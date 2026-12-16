@@ -30,7 +30,7 @@ export default function Dashboard() {
         <StatTile label="Kaedah bayaran" value={s.byMethod.map((m) => `${m.method === 'FPX' ? 'FPX' : 'QR'} ${m.count}`).join(' · ')} hint={s.byMethod.map((m) => money(m.amountSen)).join(' · ')} />
       </div>
 
-      <div className="mt-6 grid gap-5 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-3">
         <Card className="xl:col-span-1">
           <CardHeader title="Perlu tindakan" subtitle={`${s.actions.length} perkara`} />
           {s.actions.length ? <ul className="divide-y divide-line">{s.actions.map((a, i) => (

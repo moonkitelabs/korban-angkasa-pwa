@@ -66,7 +66,7 @@ function Header() {
         </nav>
         <div className="flex items-center gap-2">
           {verified ? <MemberMenu /> : <Link to="/sahkan-ahli" className="hidden min-h-11 items-center rounded-btn px-3 text-sm font-bold text-navy hover:bg-lav sm:inline-flex">Log masuk ahli</Link>}
-          <ButtonLink to="/program" variant="accent" className="hidden sm:inline-flex">Sertai program</ButtonLink>
+          <ButtonLink to="/program" variant="accent" className="whitespace-nowrap max-sm:hidden">Sertai program</ButtonLink>
           <button type="button" className="grid size-11 place-items-center rounded-btn hover:bg-lav lg:hidden" onClick={() => setMobile(!mobile)} aria-expanded={mobile} aria-label="Menu">
             {mobile ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>

@@ -17,7 +17,7 @@ export function ProgrammesPage() {
       <Seo title="Program · Penganjur" noindex />
       <PageHeader title="Program" subtitle="Setiap program ialah satu negara untuk satu musim. Program dibuka dipaparkan di laman awam." actions={<ButtonLink to="/penganjur/program/baru" icon={<Plus className="size-4" />}>Program baharu</ButtonLink>} />
       {q.isLoading ? <Card><SkeletonRows /></Card> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="Belum ada program" /> : (
-        <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3">
           {q.data.map((p) => {
             const sold = p.packages.reduce((s, k) => s + k.sold, 0), quota = p.packages.reduce((s, k) => s + k.quota, 0)
             return (
@@ -87,7 +87,7 @@ export function ProgrammeForm() {
       <BackLink to="/penganjur/program">Semua program</BackLink>
       <PageHeader title={id ? `Sunting ${existing.data?.title ?? ''}` : 'Program baharu'} subtitle={status ? <StatusChip status={status} /> : 'Mula sebagai draf. Terbitkan apabila sedia.'} />
       {Object.keys(err).length > 0 && <Alert tone="bad" className="mb-4" title="Sila semak borang">{Object.values(err).join(' · ')}</Alert>}
-      <div className="grid gap-5 xl:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_340px]">
         <div className="space-y-5">
           <Card><CardHeader title="Butiran" />
             <div className="grid gap-4 p-5 md:grid-cols-2">

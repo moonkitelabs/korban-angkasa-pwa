@@ -27,7 +27,7 @@ export function StatusView({ v }: { v: BookingStatusView }) {
         <p className="mt-3 flex items-center gap-1.5 text-xs text-text-3"><Lock className="size-3.5" aria-hidden />Ditempah oleh ahli ANGKASA {v.membershipNoMasked} · {money(v.amountSen)} · {fmtDate(v.createdAt)}</p>
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.3fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.3fr]">
         <Card>
           <CardHeader title="Perjalanan qurban" />
           <div className="p-5">

@@ -370,7 +370,7 @@ export function Stepper({ steps, current }: { steps: string[]; current: number }
         return (
           <li key={s} className="flex shrink-0 items-center gap-1.5 sm:gap-2" aria-current={active ? 'step' : undefined}>
             <span className={cx('grid size-7 place-items-center rounded-full text-xs font-extrabold', done ? 'bg-ok text-white' : active ? 'bg-navy text-white' : 'bg-lav text-text-3')}>
-              {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : i}
+              {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : i + 1}
             </span>
             <span className={cx('text-xs font-bold sm:text-sm', active ? 'text-ink' : done ? 'text-ok' : 'text-text-3', !active && 'hidden md:inline')}>{s}</span>
             {i < steps.length - 1 && <span className="mx-0.5 h-px w-4 bg-lav-2 sm:w-8" aria-hidden />}

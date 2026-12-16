@@ -23,7 +23,7 @@ export default function Dashboard() {
         <StatTile tone="amber" label="Belum dibayar" value={money(s.unpaidSen)} hint={`Telah dibayar ${money(s.commissionPaidSen)}`} icon={<HandCoins className="size-5" />} />
         <StatTile label="Bayaran seterusnya" value={fmtDateLong(s.nextPayoutDate)} hint="25hb setiap bulan, minimum RM 100" icon={<CalendarClock className="size-5" />} />
       </div>
-      <div className="mt-6 grid gap-5 xl:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Card><CardHeader title="Corong rujukan" subtitle="Klik pautan → keahlian disahkan → tempahan dibayar" />
           <div className="p-5"><Funnel steps={[{ label: 'Klik pautan', value: s.funnel.clicks }, { label: 'Keahlian disahkan', value: s.funnel.verifications }, { label: 'Tempahan dibayar', value: s.funnel.paidBookings }]} /></div>
         </Card>

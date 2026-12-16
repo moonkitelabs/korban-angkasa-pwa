@@ -23,7 +23,7 @@ export default function PromoPage() {
     <>
       <Seo title="Bahan promosi · Agen" noindex />
       <PageHeader title="Bahan promosi" subtitle="Teks WhatsApp dan poster yang sudah mengandungi pautan dan kod anda. Jangan ubah harga atau tambah arahan bayaran." />
-      <div className="grid gap-5 xl:grid-cols-[1fr_420px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_420px]">
         <div className="space-y-4">
           {texts.map((t) => (
             <Card key={t.id}><CardHeader title={t.title} />

@@ -22,7 +22,7 @@ export default function ImplementersPage() {
       <Seo title="Pelaksana · Penganjur" noindex />
       <PageHeader title="Pelaksana" subtitle="Rakan kongsi di negara pelaksanaan. Mereka log masuk ke aplikasi /pelaksana untuk mengemas kini status dan memuat naik video." actions={<Button icon={<UserPlus className="size-4" />} onClick={() => { setSel([]); setInvite(true) }}>Jemput pelaksana</Button>} />
       {q.isLoading ? <Card><SkeletonRows /></Card> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {q.data?.map((i) => (
             <Card key={i.id} className="p-5">
               <div className="flex items-start gap-3"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-lav text-navy"><Truck className="size-5" /></span>

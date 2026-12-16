@@ -72,7 +72,7 @@ export function AgentDetailPage() {
         <StatTile label="Komisen tertunggak" value={money(p.commissionOutstandingSen)} hint={`Kadar ${p.rate}%${a.specialRate ? ' (khas)' : ''}`} />
         <StatTile label="Komisen dibayar" value={money(p.commissionPaidSen)} />
       </div>
-      <div className="mt-5 grid gap-5 xl:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Card><CardHeader title="Profil organisasi" action={<Button variant="outline" size="sm" icon={<FileText className="size-4" />} onClick={() => setDocs(true)}>Dokumen</Button>} />
           <div className="px-5 pb-3"><DefinitionList items={[['No. pendaftaran ANGKASA', <span className="font-mono">{a.angkasaRegNo}</span>], ['No. SKM', <span className="font-mono">{a.skmRegNo}</span>], ['Anggaran ahli', num(a.estMembers)], ['Orang hubungan', `${a.contact.name} (${a.contact.position})`], ['Telefon / e-mel', `${a.contact.phone} · ${a.contact.email}`], ['Akaun bank', `${a.bankName} ${a.bankAccountMasked}`], ['Dokumen', a.documents.map((d) => DOC_LABEL[d.type]).length + ' dimuat naik']]} /></div>
         </Card>

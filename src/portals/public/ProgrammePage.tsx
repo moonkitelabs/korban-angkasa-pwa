@@ -34,14 +34,14 @@ export default function ProgrammePage() {
   const bookHref = `/tempah/${p.slug}?pakej=${pkg}`
 
   return (
-    <div className="container-page py-8">
+    <div className="container-page py-8 max-lg:pb-28">
       <Seo title={p.seoTitle} description={p.seoDescription} path={`/p/${p.slug}`} />
       <nav aria-label="Serbuk roti" className="mb-4 flex items-center gap-1 text-sm text-text-3">
         <Link to="/" className="hover:text-navy hover:underline">Utama</Link><ChevronRight className="size-4" aria-hidden />
         <Link to="/program" className="hover:text-navy hover:underline">Program</Link><ChevronRight className="size-4" aria-hidden />
         <span className="text-ink" aria-current="page">{p.title}</span>
       </nav>
-      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-text-2"><MapPin className="size-4 text-navy" aria-hidden />{p.country} · Aidiladha {p.season}</p>
           <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{p.title}</h1>
@@ -85,7 +85,7 @@ export default function ProgrammePage() {
         </div>
 
         {/* Sticky booking card */}
-        <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Tempahan">
+        <aside id="tempah" className="scroll-mt-20 lg:sticky lg:top-24 lg:self-start" aria-label="Tempahan">
           <div className="rounded-card border border-line bg-white p-5 shadow-sm">
             <span className="inline-flex items-center gap-1 rounded-full bg-lav px-2.5 py-1 text-xs font-bold text-navy"><BadgeCheck className="size-3.5" aria-hidden /> Khas untuk ahli ANGKASA</span>
             {closed || full ? (
@@ -127,6 +127,14 @@ export default function ProgrammePage() {
           <AntiScamNotice compact className="mt-3 lg:hidden" />
         </aside>
       </div>
+      {!closed && !full && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(26,24,64,0.08)] backdrop-blur lg:hidden">
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+            <div className="min-w-0"><p className="text-xs text-text-3">{packageLabel[pkg]}</p><p className="text-lg font-extrabold text-navy">{money(selected.priceSen)}</p></div>
+            <Button variant="accent" onClick={() => document.getElementById('tempah')?.scrollIntoView({ behavior: 'smooth' })}>{verified ? 'Tempah' : 'Sahkan & tempah'}</Button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

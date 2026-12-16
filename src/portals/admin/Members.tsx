@@ -93,7 +93,7 @@ export default function Members() {
         <StatTile label="Tidak aktif" value={num(sum.data?.inactive ?? 0)} hint="Dalam sampel" />
         <StatTile label="Import terakhir" value={sum.data?.lastImportAt ? fmtDate(sum.data.lastImportAt) : '-'} hint={imports.data?.[0]?.fileName} />
       </div>
-      <div className="mt-6 grid gap-5 2xl:grid-cols-[1fr_360px]">
+      <div className="mt-6 grid grid-cols-1 gap-5 2xl:grid-cols-[1fr_360px]">
         <DataTable rowKey={(m) => m.membershipNo} columns={cols} rows={list.data?.data} total={list.data?.meta.total} page={t.page} perPage={15} onPage={t.setPage} sort={t.sort} onSort={t.setSort}
           loading={list.isFetching} error={list.error} onRetry={() => list.refetch()}
           toolbar={<>
@@ -101,7 +101,7 @@ export default function Members() {
             <FilterSelect label="Status" value={t.filters.status} onChange={(v) => t.setFilter('status', v)} options={[{ value: '', label: 'Semua status' }, { value: 'aktif', label: 'Aktif' }, { value: 'tidak_aktif', label: 'Tidak aktif' }]} />
             <Button variant="outline" size="sm" icon={<Download className="size-4" />} onClick={async () => { const csv = await api.exports.exportCsv('members', { ...t.params }); downloadText('ahli_angkasa.csv', csv); toast.ok('CSV dimuat turun') }}>CSV</Button>
           </>} />
-        <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-1 2xl:content-start">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-1 2xl:content-start">
           <Card>
             <CardHeader title="Mod pengesahan" subtitle="Sumber rekod untuk pengesahan keahlian" />
             <div className="space-y-2 p-4">

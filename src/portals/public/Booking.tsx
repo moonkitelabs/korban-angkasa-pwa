@@ -126,7 +126,7 @@ export default function Booking() {
         <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">Tempahan qurban</h1>
         <div className="mt-4"><Stepper steps={STEPS} current={step} /></div>
       </div>
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-5">
           {step === 1 && (
             <section className="rounded-card border border-line bg-white p-5 sm:p-6">

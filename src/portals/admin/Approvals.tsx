@@ -67,7 +67,7 @@ export default function Approvals() {
       <Seo title="Kelulusan agen · Platform Admin" noindex />
       <PageHeader title="Kelulusan agen" subtitle="Hanya koperasi berdaftar di bawah ANGKASA boleh menjadi agen. Semak no. pendaftaran ANGKASA dan dokumen sebelum meluluskan." />
       {q.isLoading ? <Card><SkeletonRows /></Card> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data?.length ? <Card><EmptyState icon={<ShieldCheck className="size-6" />} title="Tiada permohonan menunggu">Permohonan baharu daripada /agen/daftar akan dipaparkan di sini.</EmptyState></Card> : (
-        <div className="grid gap-5 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
           {q.data.map((a) => {
             const have = new Set(a.documents.map((d) => d.type))
             return (

@@ -25,7 +25,7 @@ export default function MembersPage() {
     <>
       <Seo title="Ahli peserta · Penganjur" noindex />
       <PageHeader title="Ahli peserta" subtitle="Ahli ANGKASA yang telah membayar sekurang-kurangnya satu tempahan musim ini." />
-      <div className="grid gap-5 2xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-5 2xl:grid-cols-[1fr_380px]">
         <DataTable rowKey={(m) => m.membershipNo} columns={cols} rows={q.data?.data} total={q.data?.meta.total} page={t.page} perPage={20} onPage={t.setPage} sort={t.sort} onSort={t.setSort} loading={q.isFetching} error={q.error} onRetry={() => q.refetch()}
           toolbar={<>
             <SearchInput className="min-w-52 flex-1" value={t.searchInput} onChange={t.setSearchInput} placeholder="Cari nama atau no. keahlian" />

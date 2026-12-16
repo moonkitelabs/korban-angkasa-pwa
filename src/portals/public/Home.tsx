@@ -99,7 +99,7 @@ export default function Home() {
       <section id="cara" className="scroll-mt-20 bg-white py-14">
         <div className="container-page">
           <SectionTitle eyebrow="Cara ia berfungsi" title="Lima langkah, dari pengesahan hingga bukti" center />
-          <ol className="grid gap-4 md:grid-cols-5">
+          <ol className="grid grid-cols-1 gap-4 md:grid-cols-5">
             {STEPS.map((s, i) => (
               <li key={s.title} className="relative rounded-card border border-line bg-bg p-5">
                 <span className="absolute right-4 top-4 text-3xl font-extrabold text-lav-2" aria-hidden>{i + 1}</span>

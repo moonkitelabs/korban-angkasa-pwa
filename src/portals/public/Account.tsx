@@ -22,7 +22,7 @@ function Profile() {
   if (me.error || !me.data) return <ErrorState error={me.error} onRetry={() => me.refetch()} />
   const m = me.data
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <Card>
         <CardHeader title="Maklumat keahlian" subtitle="Daripada rekod ANGKASA. Hubungi koperasi anda untuk sebarang pembetulan." action={<VerifiedMemberChip />} />
         <div className="px-5 pb-3"><DefinitionList items={[['Nama', m.fullName], ['No. keahlian', <span className="font-mono">{m.membershipNo}</span>], ['No. kad pengenalan', <span className="font-mono">{m.icMasked}</span>], ['Koperasi', m.koperasi ?? '-'], ['E-mel rekod', m.recordEmail], ['Telefon rekod', m.recordPhone], ['Disahkan', fmtDate(m.verifiedAt)]]} /></div>

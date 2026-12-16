@@ -27,7 +27,7 @@ export default function Dashboard() {
         <StatTile label="Tempahan musim ini" value={num(s.bookings)} hint="Semua status" icon={<Receipt className="size-5" />} />
         <StatTile label="Senarai ahli ANGKASA" value={num(s.memberListTotalDisplay)} hint="Sampel demo" icon={<Users className="size-5" />} />
       </div>
-      <div className="mt-6 grid gap-5 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-3">
         <Card className="xl:col-span-2"><CardHeader title="Kutipan mengikut bulan" subtitle="Tempahan dibayar" /><div className="p-4"><MoneyBarChart data={s.byMonth} xKey="month" yKey="salesSen" /></div></Card>
         <Card><CardHeader title="Kutipan mengikut sumber" /><div className="p-5"><HBars items={s.bySource.map((b, i) => ({ label: b.label, value: b.salesSen, highlight: i === 1 }))} /></div></Card>
         <Card className="xl:col-span-2"><CardHeader title="Keputusan pengesahan" subtitle="Berjaya, tidak dijumpai, tidak aktif, IC tidak padan" action={<Link to="/admin/pengesahan" className="text-sm font-bold text-navy hover:underline">Log pengesahan</Link>} />

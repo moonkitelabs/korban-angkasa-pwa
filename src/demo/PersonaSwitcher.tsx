@@ -51,7 +51,7 @@ export function PersonaSwitcher() {
   const label = PERSONAS.find((p) => p.id === cur)?.label ?? 'Pelawat'
   if (loc.pathname.startsWith('/sijil') || loc.pathname.includes('/cetak')) return null
   return (
-    <div className={cx('no-print fixed z-[55]', phone ? 'bottom-20 right-3 flex flex-col items-end' : 'bottom-3 left-3')}>
+    <div className={cx('no-print fixed z-[55]', phone ? 'bottom-20 right-3 flex flex-col items-end' : cx('left-3', loc.pathname.startsWith('/p/') ? 'bottom-24 lg:bottom-3' : 'bottom-3'))}>
       {open && (
         <div className="mb-2 w-72 overflow-hidden rounded-2xl border border-line bg-white shadow-2xl">
           <div className="flex items-center justify-between bg-ink px-4 py-3 text-white">

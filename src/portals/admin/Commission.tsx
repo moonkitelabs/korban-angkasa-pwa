@@ -24,7 +24,7 @@ export default function Commission() {
     <>
       <Seo title="Komisen · Platform Admin" noindex />
       <PageHeader title="Komisen" subtitle="Komisen = amaun tempahan dibayar × kadar agen. Dicipta hanya apabila tempahan dibayar; ditarik balik jika dipulangkan." />
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Card>
           <CardHeader title="Tetapan lalai" />
           <div className="space-y-4 p-5">

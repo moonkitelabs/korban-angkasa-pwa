@@ -20,7 +20,7 @@ export default function ProfilePage() {
     <>
       <Seo title="Profil · Agen" noindex />
       <PageHeader title="Profil agen" />
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Card><CardHeader title="Organisasi" action={<StatusChip status={a.status} />} />
           <div className="px-5 pb-3"><DefinitionList items={[['Nama', a.orgName], ['Kod agen', <span className="font-mono font-bold">{a.code}</span>], ['No. pendaftaran ANGKASA', <span className="font-mono">{a.angkasaRegNo}</span>], ['No. SKM', <span className="font-mono">{a.skmRegNo}</span>], ['Negeri', a.state], ['Kadar komisen', a.specialRate ? `${a.specialRate}% (khas)` : 'Kadar lalai'], ['Diluluskan', a.approvedAt ? fmtDate(a.approvedAt) : '-']]} /></div>
           <p className="border-t border-line px-5 py-3 text-xs text-text-3">Butiran organisasi hanya boleh diubah oleh Platform Admin.</p>
