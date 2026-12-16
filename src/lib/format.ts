@@ -9,7 +9,13 @@ const monthFmt = new Intl.DateTimeFormat('ms-MY', { month: 'short', year: 'numer
 export function money(sen: number): string {
   return moneyFmt.format(sen / 100).replace(/^RM\s?/, 'RM ').replace(/^-RM\s?/, '-RM ')
 }
-export const moneyShort = (sen: number) => (sen >= 100_000_00 ? `RM ${(sen / 100_000_00).toFixed(1)}j` : money(sen).replace(/\.00$/, ''))
+/** Compact money for chart axes: RM 80k, RM 1.2j (juta). Uses a non-breaking space. */
+export const moneyShort = (sen: number) => {
+  const rm = sen / 100
+  if (rm >= 1_000_000) return `RM\u00a0${(rm / 1_000_000).toFixed(1).replace(/\.0$/, '')}j`
+  if (rm >= 1_000) return `RM\u00a0${(rm / 1_000).toFixed(1).replace(/\.0$/, '')}k`
+  return `RM\u00a0${Math.round(rm)}`
+}
 export const num = (n: number) => numFmt.format(n)
 export const pct = (n: number, digits = 1) => `${n.toFixed(digits).replace(/\.0+$/, '')}%`
 
