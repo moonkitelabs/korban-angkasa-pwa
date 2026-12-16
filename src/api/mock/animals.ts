@@ -85,7 +85,7 @@ const myImplementer = () => requireRole('pelaksana').subjectId!
 
 function field(d: DB, a: Animal): FieldAnimal {
   const p = d.programmes.find((x) => x.id === a.programmeId)!
-  return { tag: a.tag, type: a.type, programmeTitle: p.title, country: p.country, status: a.status, sharesFilled: a.sharesFilled, namesCount: namesOn(d, a).length, slaughterDay: a.slaughterDay, mediaCount: d.media.filter((m) => m.animalTag === a.tag && m.state === 'dimuat_naik').length }
+  return { tag: a.tag, programmeId: a.programmeId, type: a.type, programmeTitle: p.title, country: p.country, status: a.status, sharesFilled: a.sharesFilled, namesCount: namesOn(d, a).length, slaughterDay: a.slaughterDay, mediaCount: d.media.filter((m) => m.animalTag === a.tag && m.state === 'dimuat_naik').length }
 }
 
 /** GET /api/pelaksana/animals */

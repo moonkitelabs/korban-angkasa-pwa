@@ -838,6 +838,7 @@ export interface AgentDetail {
 
 export interface FieldAnimal {
   tag: string
+  programmeId: string
   type: AnimalType
   programmeTitle: string
   country: string

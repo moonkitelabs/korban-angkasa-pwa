@@ -51,7 +51,7 @@ export function PersonaSwitcher() {
   const label = PERSONAS.find((p) => p.id === cur)?.label ?? 'Pelawat'
   if (loc.pathname.startsWith('/sijil') || loc.pathname.includes('/cetak')) return null
   return (
-    <div className={cx('no-print fixed left-3 z-[55]', phone ? 'bottom-20' : 'bottom-3')}>
+    <div className={cx('no-print fixed z-[55]', phone ? 'bottom-20 right-3 flex flex-col items-end' : 'bottom-3 left-3')}>
       {open && (
         <div className="mb-2 w-72 overflow-hidden rounded-2xl border border-line bg-white shadow-2xl">
           <div className="flex items-center justify-between bg-ink px-4 py-3 text-white">
@@ -76,10 +76,11 @@ export function PersonaSwitcher() {
           </div>
         </div>
       )}
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
-        className="flex min-h-11 items-center gap-2 rounded-full border-2 border-dashed border-navy-muted bg-white/95 px-3.5 text-sm font-bold text-ink shadow-lg backdrop-blur hover:border-navy">
-        <FlaskConical className="size-4 text-navy" aria-hidden /> Mod demo · <span className="max-w-28 truncate text-navy">{label}</span>
-        <ChevronDown className={cx('size-4 transition-transform', open && 'rotate-180')} aria-hidden />
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Mod demo · ${label}`}
+        className={cx('flex min-h-11 items-center gap-2 rounded-full border-2 border-dashed border-navy-muted bg-white/95 text-sm font-bold text-ink shadow-lg backdrop-blur hover:border-navy', phone ? 'size-11 justify-center' : 'max-sm:size-11 max-sm:justify-center sm:px-3.5')}>
+        <FlaskConical className="size-4 shrink-0 text-navy" aria-hidden />
+        <span className={cx('items-center gap-2', phone ? 'hidden' : 'hidden sm:flex')}>Mod demo · <span className="max-w-28 truncate text-navy">{label}</span>
+          <ChevronDown className={cx('size-4 transition-transform', open && 'rotate-180')} aria-hidden /></span>
       </button>
     </div>
   )
