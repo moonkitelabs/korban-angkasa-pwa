@@ -83,13 +83,14 @@ src/
 - **Name:** `Korban Kasih` (in `brand.ts`). Domain shown in links: `korbankasih.com`.
 - **Tagline:** "Program qurban luar negara khas untuk ahli ANGKASA".
 - **Theme:** inspired by Biro Angkasa's colour scheme, **without using the ANGKASA or Biro Angkasa logo**. The word "ANGKASA" appears only as plain text describing eligibility.
-  - Primary navy `#232176`, dark navy `#16154F` (footer and hover), muted navy `#7372A8` (decorative only, never body text)
-  - Accent amber `#F2A900` for main calls to action, with dark text `#1A1840` on it
-  - Background `#F7F7FB`, cards `#FFFFFF`, borders `#E3E2EE`, lavender tints `#EEEEF7` and `#D1D0E2`
-  - Text `#1A1840`; secondary text `#4B4A6B` and `#5D5C78`
+  - Colours sampled from the ANGKASA logo (logo blue `#0070B0`). The CSS token names stay `navy*` so code does not churn.
+  - Primary blue `#0070B0`, dark blue `#004F7C` (footer and hover), muted blue `#2A84B8` (decorative only, never body text)
+  - Accent amber `#F2A900` for main calls to action, with dark text `#0D2436` on it. *Pending client feedback: keep amber, or go blue-only.*
+  - Background `#F5F8FB`, cards `#FFFFFF`, borders `#DCE6EF`, light blue tints `#E8F2F9` and `#C8DDEC`
+  - Text `#0D2436`; secondary text `#435A6E` and `#566B7E`
   - Success `#E3F2EA` with text `#1E6B45`; warning `#FFF1D6` with text `#7A5410`; danger `#FDECEA`, border `#F2B8B5`, text `#8A1C14`
 - **Font:** Plus Jakarta Sans (400–800) for everything; headings at 800 weight with slight negative letter-spacing.
-- **Logo:** a simple navy rounded square with an amber heart (inline SVG); the wordmark "Korban Kasih" sits beside it.
+- **Logo:** a simple primary-blue rounded square with an amber heart (inline SVG); the wordmark "Korban Kasih" sits beside it. *Pending client confirmation on whether the ANGKASA logo (`public/angkasa-caps.png`) may be used; until then it is not shown.*
 - **Style:** clean, institutional, trustworthy. Use 12px button radius, 16px cards, generous whitespace, and no gradients. Image areas are tinted placeholder boxes labelled with what goes in them, such as "Video sembelihan K-012".
 - **Language:**
   - Bahasa Melayu for the public site, member screens, Admin, Penganjur and Agen.
@@ -307,7 +308,7 @@ All pages are responsive and SEO-ready: unique `<title>`, meta description and O
   - before verification: "Log masuk ahli" (member sign-in)
   - after verification: the member's first name with an "Ahli ANGKASA disahkan" chip and a menu (Akaun saya, Tempahan saya, Log keluar)
   - "Sertai program" (amber)
-- **Hero** on navy:
+- **Hero** on primary blue:
   - an eligibility pill: "Khas untuk ahli ANGKASA"
   - headline "Qurban anda sampai ke yang memerlukan."
   - a supporting line: "Program qurban luar negara untuk ahli ANGKASA. Sahkan keahlian, bayar penuh dengan FPX atau DuitNow QR, dan terima video, laporan agihan serta sijil digital."
@@ -462,7 +463,7 @@ Rendered sample emails:
 
 ## 7. Platform Admin dashboard `/admin`
 
-Desktop layout with a navy sidebar. The menu:
+Desktop layout with a primary-blue sidebar. The menu:
 
 - **Papan pemuka (dashboard):**
   - KPIs: total collected (paid), bookings, **verified members** (and % of the member list), verification success rate, % of collections from agents, pending agent applications, commission outstanding
@@ -693,9 +694,9 @@ Commit after each step.
 
 ## 14. Shared components
 
-- **Layouts:** PublicLayout, PortalLayout (navy sidebar with role label, collapsing on mobile), PhoneAppLayout (top bar and bottom tabs).
+- **Layouts:** PublicLayout, PortalLayout (primary-blue sidebar with role label, collapsing on mobile), PhoneAppLayout (top bar and bottom tabs).
 - **Controls:**
-  - Button (primary navy, accent amber, outline, ghost, danger)
+  - Button (primary blue, accent amber, outline, ghost, danger)
   - StatusChip (one central map from status to label and colour)
   - Card, StatTile, DataTable (sort, filter, search, pagination, row → drawer), Drawer, Modal, Toast
   - Stepper, Timeline, Tabs, EmptyState, Skeleton, OtpInput, FileUploadMock
