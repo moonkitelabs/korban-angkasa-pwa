@@ -12,7 +12,7 @@ export function Logo({ light, className, compact }: { light?: boolean; className
   return (
     <span className={cx('inline-flex items-center gap-2.5', className)}>
       <svg viewBox="0 0 64 64" className="size-9 shrink-0" aria-hidden>
-        <rect width="64" height="64" rx="16" fill={light ? '#FFFFFF' : '#232176'} />
+        <rect width="64" height="64" rx="16" fill={light ? '#FFFFFF' : '#0070B0'} />
         <path d="M32 48s-14-8.6-14-18.4C18 24.3 21.9 20 26.6 20c2.6 0 4.4 1.2 5.4 3 1-1.8 2.8-3 5.4-3C42.1 20 46 24.3 46 29.6 46 39.4 32 48 32 48z" fill="#F2A900" />
       </svg>
       {!compact && <span className={cx('whitespace-nowrap text-lg font-extrabold tracking-tight', light ? 'text-white' : 'text-ink')}>Korban Kasih</span>}

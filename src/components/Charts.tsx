@@ -1,18 +1,18 @@
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { money, moneyShort, num } from '@/lib/format'
 
-const NAVY = '#232176', AMBER = '#F2A900', MUTED = '#7372A8', LAV2 = '#D1D0E2'
+const NAVY = '#0070B0', AMBER = '#F2A900', MUTED = '#2A84B8', LAV2 = '#C8DDEC'
 export const chartColors = [NAVY, AMBER, MUTED, '#1E6B45', '#8A1C14', LAV2]
 
-const tip = { contentStyle: { borderRadius: 12, border: '1px solid #E3E2EE', fontFamily: 'Plus Jakarta Sans', fontSize: 13 }, cursor: { fill: '#EEEEF7' } }
+const tip = { contentStyle: { borderRadius: 12, border: '1px solid #DCE6EF', fontFamily: 'Plus Jakarta Sans', fontSize: 13 }, cursor: { fill: '#E8F2F9' } }
 
 export function MoneyBarChart({ data, xKey, yKey, height = 240 }: { data: Record<string, unknown>[]; xKey: string; yKey: string; height?: number }) {
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-        <CartesianGrid vertical={false} stroke="#E3E2EE" />
-        <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={{ fill: '#5D5C78', fontSize: 12 }} />
-        <YAxis tickLine={false} axisLine={false} tick={{ fill: '#5D5C78', fontSize: 12 }} tickFormatter={(v: number) => moneyShort(v)} width={72} />
+        <CartesianGrid vertical={false} stroke="#DCE6EF" />
+        <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={{ fill: '#566B7E', fontSize: 12 }} />
+        <YAxis tickLine={false} axisLine={false} tick={{ fill: '#566B7E', fontSize: 12 }} tickFormatter={(v: number) => moneyShort(v)} width={72} />
         <Tooltip {...tip} formatter={(v) => [money(Number(v)), 'Kutipan']} />
         <Bar dataKey={yKey} fill={NAVY} radius={[6, 6, 0, 0]} maxBarSize={56} />
       </BarChart>
@@ -24,9 +24,9 @@ export function CountBarChart({ data, xKey, yKey, height = 240, colors, valueLab
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-        <CartesianGrid vertical={false} stroke="#E3E2EE" />
-        <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={{ fill: '#5D5C78', fontSize: 11 }} interval={0} />
-        <YAxis tickLine={false} axisLine={false} tick={{ fill: '#5D5C78', fontSize: 12 }} allowDecimals={false} />
+        <CartesianGrid vertical={false} stroke="#DCE6EF" />
+        <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={{ fill: '#566B7E', fontSize: 11 }} interval={0} />
+        <YAxis tickLine={false} axisLine={false} tick={{ fill: '#566B7E', fontSize: 12 }} allowDecimals={false} />
         <Tooltip {...tip} formatter={(v) => [num(Number(v)), valueLabel]} />
         <Bar dataKey={yKey} radius={[6, 6, 0, 0]} maxBarSize={56}>
           {data.map((_, i) => <Cell key={i} fill={(colors ?? chartColors)[i % (colors ?? chartColors).length]} />)}
